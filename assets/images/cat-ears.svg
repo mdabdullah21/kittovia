@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40" fill="currentColor">
+  <!-- Left Ear -->
+  <path d="M12 38 C16 22, 22 4, 30 2 C36 10, 40 24, 42 38 Z" />
+  <!-- Right Ear -->
+  <path d="M58 38 C60 24, 64 10, 70 2 C78 4, 84 22, 88 38 Z" />
+</svg>

@@ -1,0 +1,293 @@
+/* ==========================================================================
+   KITTOVIA - CORE DESIGN TOKENS & BASE STYLES
+   ========================================================================== */
+
+/* Self-Hosted Fonts */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('../fonts/BricolageGrotesque.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/DMSans.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/Caveat-600.woff2') format('woff2');
+}
+
+:root {
+  /* Colors */
+  --kt-ink: #1E1B2E;
+  --kt-tangerine: #FF6B35;
+  --kt-tangerine-dark: #C94E22;
+  --kt-butter: #FFD166;
+  --kt-blush: #F9DDD6;
+  --kt-lilac: #D9CCF5;
+  --kt-paper: #FFF8EF;
+  --kt-body-text: #4A4658;
+  --kt-white: #FFFFFF;
+
+  /* Typography */
+  --kt-font-heading: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --kt-font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --kt-font-note: 'Caveat', cursive, sans-serif;
+
+  /* Borders & Shadows */
+  --kt-border: 2.5px solid var(--kt-ink);
+  --kt-border-tangerine: 2.5px solid var(--kt-tangerine);
+  --kt-shadow-sm: 3px 3px 0 var(--kt-ink);
+  --kt-shadow: 4px 4px 0 var(--kt-ink);
+  --kt-shadow-hover: 6px 6px 0 var(--kt-ink);
+  --kt-shadow-active: 1px 1px 0 var(--kt-ink);
+  --kt-shadow-tangerine: 4px 4px 0 var(--kt-tangerine);
+
+  /* Border Radii */
+  --kt-radius-sm: 14px;
+  --kt-radius-md: 20px;
+  --kt-radius-lg: 28px;
+  --kt-radius-xl: 32px;
+  --kt-radius-pill: 999px;
+
+  /* Layout */
+  --kt-container: 1240px;
+  --kt-container-pad: 24px;
+}
+
+/* CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--kt-font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--kt-body-text);
+  background-color: var(--kt-paper);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible outline */
+:focus-visible {
+  outline: 3px solid var(--kt-tangerine);
+  outline-offset: 3px;
+}
+
+/* Typography elements */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--kt-font-heading);
+  color: var(--kt-ink);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.4rem, 5vw + 1rem, 4.2rem); }
+h2 { font-size: clamp(2rem, 3.5vw + 0.8rem, 3.2rem); }
+h3 { font-size: clamp(1.4rem, 2vw + 0.5rem, 2rem); }
+h4 { font-size: 1.35rem; }
+
+p {
+  margin-bottom: 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* Layout Utilities */
+.kt-container {
+  width: 100%;
+  max-width: var(--kt-container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--kt-container-pad);
+  padding-right: var(--kt-container-pad);
+}
+
+.kt-section {
+  padding-top: clamp(48px, 6vw, 96px);
+  padding-bottom: clamp(48px, 6vw, 96px);
+  position: relative;
+}
+
+/* Handwritten Note Style */
+.kt-handwritten {
+  font-family: var(--kt-font-note);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--kt-ink);
+  display: inline-block;
+}
+
+/* Buttons */
+.kt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-family: var(--kt-font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-radius: var(--kt-radius-pill);
+  border: var(--kt-border);
+  box-shadow: var(--kt-shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  min-height: 48px;
+  touch-action: manipulation;
+  user-select: none;
+  text-decoration: none;
+}
+
+.kt-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--kt-shadow-hover);
+}
+
+.kt-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--kt-shadow-active);
+}
+
+.kt-btn-primary {
+  background-color: var(--kt-tangerine);
+  color: var(--kt-white);
+}
+.kt-btn-primary:hover {
+  background-color: var(--kt-tangerine-dark);
+}
+
+.kt-btn-ink {
+  background-color: var(--kt-ink);
+  color: var(--kt-paper);
+}
+.kt-btn-ink:hover {
+  background-color: #2D2942;
+}
+
+.kt-btn-butter {
+  background-color: var(--kt-butter);
+  color: var(--kt-ink);
+}
+
+.kt-btn-white {
+  background-color: var(--kt-white);
+  color: var(--kt-ink);
+}
+
+.kt-btn-outline {
+  background-color: transparent;
+  color: var(--kt-ink);
+}
+.kt-btn-outline:hover {
+  background-color: var(--kt-blush);
+}
+
+/* Stickers & Tags */
+.kt-badge, .kt-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-family: var(--kt-font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: var(--kt-radius-pill);
+  border: var(--kt-border);
+  box-shadow: 2px 2px 0 var(--kt-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.kt-badge-tangerine { background-color: var(--kt-tangerine); color: var(--kt-white); }
+.kt-badge-butter { background-color: var(--kt-butter); color: var(--kt-ink); }
+.kt-badge-blush { background-color: var(--kt-blush); color: var(--kt-ink); }
+.kt-badge-lilac { background-color: var(--kt-lilac); color: var(--kt-ink); }
+.kt-badge-ink { background-color: var(--kt-ink); color: var(--kt-paper); }
+
+.kt-tilt-left {
+  transform: rotate(-3.5deg);
+}
+
+.kt-tilt-right {
+  transform: rotate(3deg);
+}
+
+/* Section Header Shared */
+.kt-section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(36px, 4vw, 56px) auto;
+}
+
+.kt-section-header .kt-badge {
+  margin-bottom: 12px;
+}
+
+.kt-section-header p {
+  color: var(--kt-body-text);
+  font-size: 1.15rem;
+  margin-top: 10px;
+}
+
+/* Card base */
+.kt-card {
+  background-color: var(--kt-white);
+  border: var(--kt-border);
+  box-shadow: var(--kt-shadow);
+  border-radius: var(--kt-radius-lg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kt-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--kt-shadow-hover);
+}
